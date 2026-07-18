@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban de Engenharia de Software</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>Kanban de Engenharia de Software</h1>
+        <button id="newTaskBtn" class="add-task-btn">+ Nova Tarefa</button>
+    </div>
+
+    <div class="dashboard">
+        <h2>Dashboard</h2>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total de Tarefas</h3>
+                <p id="totalTasks">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>A Fazer</h3>
+                <p id="todoTasks">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Em Progresso</h3>
+                <p id="inProgressTasks">0</p>
+            </div>
+            <div class="metric-card">
+                <h3>Concluídas</h3>
+                <p id="doneTasks">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="kanban-board">
+        <div class="kanban-column" id="todo-column" data-status="A Fazer">
+            <h2>A Fazer</h2>
+            <div class="task-list" id="todo-list"></div>
+        </div>
+        <div class="kanban-column" id="in-progress-column" data-status="Em Progresso">
+            <h2>Em Progresso</h2>
+            <div class="task-list" id="in-progress-list"></div>
+        </div>
+        <div class="kanban-column" id="done-column" data-status="Concluído">
+            <h2>Concluído</h2>
+            <div class="task-list" id="done-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Nova/Editar Tarefa -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalTitle">Nova Tarefa</h2>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <label for="taskTitle">Título:</label>
+                <input type="text" id="taskTitle" required>
+
+                <label for="taskDescription">Descrição:</label>
+                <textarea id="taskDescription"></textarea>
+
+                <label for="taskPriority">Prioridade:</label>
+                <select id="taskPriority" required>
+                    <option value="Baixa">Baixa</option>
+                    <option value="Média">Média</option>
+                    <option value="Alta">Alta</option>
+                </select>
+
+                <label for="taskDeadline">Prazo:</label>
+                <input type="date" id="taskDeadline">
+
+                <label for="taskStatus" id="taskStatusLabel" style="display: none;">Status:</label>
+                <select id="taskStatus" style="display: none;">
+                    <option value="A Fazer">A Fazer</option>
+                    <option value="Em Progresso">Em Progresso</option>
+                    <option value="Concluído">Concluído</option>
+                </select>
+
+                <button type="submit">Salvar Tarefa</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
